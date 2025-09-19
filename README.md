@@ -18,17 +18,13 @@ This Android application visualizes Dijkstra's algorithm for finding the shortes
 
 ## Screenshots
 
-![Initial screen](@screenshots//initial.png)
-*Figure 1: Initial screen with its content.*
+| Initial State | Choosing source city |
+| :---: | :---: |
+| ![Initial state](screenshots/initial.png) | ![Choosing source city](screenshots/entering_source_destination.png) |
 
-![Choosing source city](@screenshots//entering_source_destination.png)
-*Figure 2: Choosing source city.*
-
-![Chosen cities](@screenshots//filled_feilds.png)
-*Figure 3: Chosen cities (source and target).*
-
-![Visualized result](@screenshots//result.png)
-*Figure 4: The visualized result (visualized shortest path with distance).*
+| Chosen cities | Visualized result |
+| :---: | :---: |
+| ![Chosen cities](screenshots/filled_feilds.png) | ![Visualized result](screenshots/result.png) |
 
 ## Data Format
 
