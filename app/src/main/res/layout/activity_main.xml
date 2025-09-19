@@ -1,0 +1,1171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:id="@+id/cnt"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="0dp"
+        android:layout_height="450dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/gaza_strip_map"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/source_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:text="Source: "
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@id/sourceAutoCompleteTextView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/sourceAutoCompleteTextView" />
+
+    <AutoCompleteTextView
+        android:id="@+id/sourceAutoCompleteTextView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:hint="Source"
+        android:minHeight="48dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/source_label"
+        app:layout_constraintTop_toBottomOf="@+id/imageView" />
+
+    <TextView
+        android:id="@+id/target_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:text="Target: "
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@+id/targetAutoCompleteTextView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/targetAutoCompleteTextView" />
+
+    <AutoCompleteTextView
+        android:id="@+id/targetAutoCompleteTextView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="20dp"
+        android:hint="Target"
+        android:minHeight="48dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/target_label"
+        app:layout_constraintTop_toBottomOf="@+id/sourceAutoCompleteTextView" />
+
+
+    <Button
+        android:id="@+id/run_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="Run"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/targetAutoCompleteTextView" />
+
+    <TextView
+        android:id="@+id/path_tv"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="20dp"
+        android:text="Path: "
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/distance_tv"
+        app:layout_constraintTop_toBottomOf="@+id/distance_tv" />
+
+    <TextView
+        android:id="@+id/distance_tv"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="20dp"
+        android:text="Distance: "
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/run_btn" />
+
+    <ImageView
+        android:id="@+id/um_alnasr"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="53dp"
+        android:layout_marginEnd="53dp"
+        android:contentDescription="UmAlnasr"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toEndOf="@id/imageView"
+        app:layout_constraintTop_toTopOf="@+id/imageView"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/beit_lahia"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="24dp"
+        android:contentDescription="BeitLahia"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/um_alnasr"
+        app:layout_constraintTop_toTopOf="@+id/imageView"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/beit_hanoun"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="36dp"
+        android:contentDescription="BeitHanoun"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/um_alnasr"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/al_nazla"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="40dp"
+        android:contentDescription="AlNazla"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/beit_hanoun"
+        app:layout_constraintTop_toBottomOf="@+id/beit_hanoun"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/gaza"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="36dp"
+        android:contentDescription="Gaza"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/al_nazla"
+        app:layout_constraintTop_toBottomOf="@+id/al_nazla"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/wadi_gaza"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="44dp"
+        android:layout_marginEnd="24dp"
+        android:contentDescription="WadiGaza"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/gaza"
+        app:layout_constraintTop_toBottomOf="@+id/gaza"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/mughraqa"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="42dp"
+        android:contentDescription="Mughraqqa"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/gaza"
+        app:layout_constraintTop_toBottomOf="@+id/gaza"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/al_zahra"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="56dp"
+        android:contentDescription="AlZahraa"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/gaza"
+        app:layout_constraintTop_toBottomOf="@+id/gaza"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/bureij"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="24dp"
+        android:contentDescription="Bureij"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/wadi_gaza"
+        app:layout_constraintTop_toBottomOf="@+id/wadi_gaza"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/nusairat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="40dp"
+        android:contentDescription="Alnusairat"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/wadi_gaza"
+        app:layout_constraintTop_toBottomOf="@+id/wadi_gaza"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/maghazi"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:layout_marginEnd="10dp"
+        android:contentDescription="Maghazi"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/bureij"
+        app:layout_constraintTop_toBottomOf="@+id/bureij"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/zawayda"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="18dp"
+        android:contentDescription="AlZawayda"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/nusairat"
+        app:layout_constraintTop_toBottomOf="@+id/nusairat"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/msaddar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:contentDescription="AlMsaddar"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/maghazi"
+        app:layout_constraintTop_toBottomOf="@+id/maghazi"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/deir_albalah"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:contentDescription="DierAlBalah"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/zawayda"
+        app:layout_constraintTop_toBottomOf="@+id/zawayda"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/wadi_alsalqa"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:contentDescription="WadiAlSalqa"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintStart_toEndOf="@+id/deir_albalah"
+        app:layout_constraintTop_toBottomOf="@+id/deir_albalah"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/alqarara"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="11dp"
+        android:layout_marginEnd="11dp"
+        android:contentDescription="AlQarara"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/wadi_alsalqa"
+        app:layout_constraintTop_toBottomOf="@+id/wadi_alsalqa"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/abasan_aljadida"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:contentDescription="AbasanAljadida"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintStart_toEndOf="@+id/alqarara"
+        app:layout_constraintTop_toBottomOf="@+id/alqarara"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/bani_suhaila"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:layout_marginEnd="24dp"
+        android:contentDescription="BaniSuhailaa"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/abasan_aljadida"
+        app:layout_constraintTop_toBottomOf="@+id/alqarara"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/khan_yonus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="48dp"
+        android:contentDescription="KhanYunos"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/bani_suhaila"
+        app:layout_constraintTop_toBottomOf="@+id/alqarara"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/abasan_alkabira"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="4dp"
+        android:contentDescription="AbasanAlKabira"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/abasan_aljadida"
+        app:layout_constraintTop_toBottomOf="@+id/abasan_aljadida"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/khuzaa"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="12dp"
+        android:contentDescription="Khuzaa"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintStart_toEndOf="@+id/abasan_alkabira"
+        app:layout_constraintTop_toBottomOf="@+id/abasan_alkabira"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/al_fukhari"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="28dp"
+        android:contentDescription="AlFukhari"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/khuzaa"
+        app:layout_constraintTop_toBottomOf="@+id/khuzaa"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/al_nasr"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="22dp"
+        android:contentDescription="AlNasr"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toStartOf="@+id/al_fukhari"
+        app:layout_constraintTop_toBottomOf="@+id/khuzaa"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/al_shouka"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="8dp"
+        android:contentDescription="AlShouka"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintEnd_toEndOf="@+id/al_nasr"
+        app:layout_constraintTop_toBottomOf="@+id/al_nasr"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/rafah"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="44dp"
+        android:layout_marginBottom="5dp"
+        android:contentDescription="Rafah"
+        android:onClick="onVertexClick"
+        android:src="@drawable/city_mark"
+        app:layout_constraintBottom_toTopOf="@+id/al_nasr"
+        app:layout_constraintEnd_toEndOf="@+id/al_nasr"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/gaza_mof1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="5dp"
+        android:layout_marginBottom="3dp"
+        android:contentDescription="GAZA_MOF1"
+        android:onClick="onVertexClick"
+        android:src="@drawable/mof_mark"
+        app:layout_constraintBottom_toTopOf="@+id/wadi_gaza"
+        app:layout_constraintEnd_toEndOf="@+id/wadi_gaza"
+        app:layout_constraintHorizontal_bias="0.909"
+        app:layout_constraintStart_toEndOf="@+id/mughraqa"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/mid_mof1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="1dp"
+        android:contentDescription="MID_MOF1"
+        android:onClick="onVertexClick"
+        android:src="@drawable/mof_mark"
+        app:layout_constraintBottom_toTopOf="@+id/bureij"
+        app:layout_constraintEnd_toEndOf="@+id/bureij"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toEndOf="@+id/nusairat"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/mid_mof2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="1dp"
+        android:contentDescription="MID_MOF2"
+        android:onClick="onVertexClick"
+        android:src="@drawable/mof_mark"
+        app:layout_constraintEnd_toStartOf="@+id/maghazi"
+        app:layout_constraintStart_toEndOf="@+id/zawayda"
+        app:layout_constraintTop_toTopOf="@+id/maghazi"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/mid_mof3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="6dp"
+        android:contentDescription="MID_MOF3"
+        android:onClick="onVertexClick"
+        android:src="@drawable/mof_mark"
+        app:layout_constraintEnd_toStartOf="@+id/wadi_alsalqa"
+        app:layout_constraintStart_toEndOf="@+id/deir_albalah"
+        app:layout_constraintTop_toBottomOf="@+id/deir_albalah"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/ky_mof1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="10dp"
+        android:contentDescription="KY_MOF1"
+        android:onClick="onVertexClick"
+        android:src="@drawable/mof_mark"
+        app:layout_constraintEnd_toStartOf="@+id/alqarara"
+        app:layout_constraintTop_toBottomOf="@+id/deir_albalah"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/raf_mof1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:layout_marginEnd="3dp"
+        android:contentDescription="RAF_MOF1"
+        android:onClick="onVertexClick"
+        android:src="@drawable/mof_mark"
+        app:layout_constraintEnd_toStartOf="@+id/al_nasr"
+        app:layout_constraintTop_toBottomOf="@+id/rafah"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <ImageView
+        android:id="@+id/al_nazla_gaza"
+        android:layout_width="40dp"
+        android:layout_height="3dp"
+        android:background="@drawable/street"
+        android:rotation="160"
+        android:contentDescription="AlNazla Gaza"
+        app:layout_constraintBottom_toBottomOf="@+id/gaza"
+        app:layout_constraintEnd_toEndOf="@+id/al_nazla"
+        app:layout_constraintStart_toStartOf="@+id/gaza"
+        app:layout_constraintTop_toTopOf="@+id/al_nazla"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/um_alnasr_beit_hanoun"
+        android:layout_width="25dp"
+        android:layout_height="3dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/street"
+        android:rotation="-299"
+        android:contentDescription="UmAlnasr BeitHanoun"
+        app:layout_constraintBottom_toBottomOf="@+id/beit_hanoun"
+        app:layout_constraintEnd_toEndOf="@+id/beit_hanoun"
+        app:layout_constraintHorizontal_bias="0.533"
+        app:layout_constraintStart_toStartOf="@+id/um_alnasr"
+        app:layout_constraintTop_toTopOf="@+id/um_alnasr"
+        app:layout_constraintVertical_bias="0.052"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/um_alnasr_beit_lahia"
+        android:layout_width="25dp"
+        android:layout_height="3dp"
+        android:background="@drawable/street"
+        android:rotation="-175"
+        android:contentDescription="UmAlnasr BeitLahia"
+        app:layout_constraintBottom_toBottomOf="@+id/um_alnasr"
+        app:layout_constraintEnd_toEndOf="@+id/um_alnasr"
+        app:layout_constraintStart_toStartOf="@+id/beit_lahia"
+        app:layout_constraintTop_toTopOf="@+id/beit_lahia"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/beit_lahia_al_nazla"
+        android:layout_width="32dp"
+        android:layout_height="3dp"
+        android:layout_marginTop="3dp"
+        android:background="@drawable/street"
+        android:rotation="90"
+        android:contentDescription="BeitLahia AlNazla"
+        app:layout_constraintBottom_toBottomOf="@+id/al_nazla"
+        app:layout_constraintEnd_toEndOf="@+id/al_nazla"
+        app:layout_constraintHorizontal_bias="0.52"
+        app:layout_constraintStart_toStartOf="@+id/beit_lahia"
+        app:layout_constraintTop_toTopOf="@+id/beit_lahia"
+        app:layout_constraintVertical_bias="0.456"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/beit_hanoun_al_nazla"
+        android:layout_width="41dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="3dp"
+        android:background="@drawable/street"
+        android:rotation="170"
+        android:contentDescription="BeitHanoun AlNazla"
+        app:layout_constraintBottom_toBottomOf="@+id/al_nazla"
+        app:layout_constraintEnd_toEndOf="@+id/beit_hanoun"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="@+id/al_nazla"
+        app:layout_constraintTop_toTopOf="@+id/beit_hanoun"
+        app:layout_constraintVertical_bias="0.416"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/gaza_gaza_mof1"
+        android:layout_width="48dp"
+        android:layout_height="3dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/street"
+        android:rotation="133"
+        android:contentDescription="Gaza GAZA_MOF1"
+        app:layout_constraintBottom_toBottomOf="@+id/gaza_mof1"
+        app:layout_constraintEnd_toEndOf="@+id/gaza"
+        app:layout_constraintHorizontal_bias="0.6"
+        app:layout_constraintStart_toStartOf="@+id/gaza_mof1"
+        app:layout_constraintTop_toTopOf="@+id/gaza"
+        app:layout_constraintVertical_bias="0.541"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/gaza_mof1_wadi_gaza"
+        android:layout_width="5dp"
+        android:layout_height="3dp"
+        android:layout_marginEnd="1dp"
+        android:layout_marginBottom="2dp"
+        android:background="@drawable/street"
+        android:rotation="59"
+        android:contentDescription="GAZA_MOF1 WadiGaza"
+        app:layout_constraintBottom_toBottomOf="@+id/wadi_gaza"
+        app:layout_constraintEnd_toEndOf="@+id/wadi_gaza"
+        app:layout_constraintHorizontal_bias="0.625"
+        app:layout_constraintStart_toStartOf="@+id/gaza_mof1"
+        app:layout_constraintTop_toTopOf="@+id/gaza_mof1"
+        app:layout_constraintVertical_bias="0.555"
+        tools:ignore="MissingConstraints" />
+
+
+    <ImageView
+        android:id="@+id/gaza_mof1_mughraqqa"
+        android:layout_width="6dp"
+        android:layout_height="3dp"
+        android:layout_marginEnd="1dp"
+        android:layout_marginBottom="2dp"
+        android:background="@drawable/street"
+        android:rotation="15"
+        android:contentDescription="GAZA_MOF1 Mughraqqa"
+        app:layout_constraintBottom_toBottomOf="@+id/gaza_mof1"
+        app:layout_constraintEnd_toEndOf="@+id/gaza_mof1"
+        app:layout_constraintHorizontal_bias="0.533"
+        app:layout_constraintStart_toStartOf="@+id/mughraqa"
+        app:layout_constraintTop_toTopOf="@+id/mughraqa"
+        app:layout_constraintVertical_bias="0.583"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/mughraqqa_al_zahraa"
+        android:layout_width="10dp"
+        android:layout_height="3dp"
+        android:layout_marginEnd="1dp"
+        android:layout_marginBottom="9dp"
+        android:background="@drawable/street"
+        android:rotation="35"
+        android:contentDescription="Mughraqqa AlZahraa"
+        app:layout_constraintBottom_toBottomOf="@+id/mughraqa"
+        app:layout_constraintEnd_toEndOf="@+id/mughraqa"
+        app:layout_constraintHorizontal_bias="0.571"
+        app:layout_constraintStart_toStartOf="@+id/al_zahra"
+        app:layout_constraintTop_toTopOf="@+id/al_zahra"
+        app:layout_constraintVertical_bias="1.0"
+        tools:ignore="MissingConstraints" />
+
+
+    <ImageView
+        android:id="@+id/gaza_mof1_mid_mof1"
+        android:layout_width="28dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="9dp"
+        android:layout_marginBottom="15dp"
+        android:background="@drawable/street"
+        android:rotation="140"
+        android:contentDescription="GAZA_MOF1 MID_MOF1"
+        app:layout_constraintBottom_toBottomOf="@+id/mid_mof1"
+        app:layout_constraintEnd_toEndOf="@+id/gaza_mof1"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="@+id/mid_mof1"
+        app:layout_constraintTop_toTopOf="@+id/gaza_mof1"
+        app:layout_constraintVertical_bias="1.0"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/mid_mof1_mid_mof2"
+        android:layout_width="29dp"
+        android:layout_height="3dp"
+        android:layout_marginBottom="3dp"
+        android:background="@drawable/street"
+        android:rotation="142"
+        android:contentDescription="MID_MOF1 MID_MOF2"
+        app:layout_constraintBottom_toBottomOf="@+id/mid_mof2"
+        app:layout_constraintEnd_toEndOf="@+id/mid_mof1"
+        app:layout_constraintStart_toStartOf="@+id/mid_mof2"
+        app:layout_constraintTop_toTopOf="@+id/mid_mof1"
+        app:layout_constraintVertical_bias="0.586"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/mid_mof2_mid_mof3"
+        android:layout_width="32dp"
+        android:layout_height="3dp"
+        android:layout_marginBottom="3dp"
+        android:background="@drawable/street"
+        android:rotation="136"
+        android:contentDescription="MID_MOF2 MID_MOF3"
+        app:layout_constraintBottom_toBottomOf="@+id/mid_mof3"
+        app:layout_constraintEnd_toEndOf="@+id/mid_mof2"
+        app:layout_constraintHorizontal_bias="0.333"
+        app:layout_constraintStart_toStartOf="@+id/mid_mof3"
+        app:layout_constraintTop_toTopOf="@+id/mid_mof2"
+        app:layout_constraintVertical_bias="0.542"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/mid_mof3_ky_mof1"
+        android:layout_width="26dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginBottom="3dp"
+        android:background="@drawable/street"
+        android:rotation="133"
+        android:contentDescription="MID_MOF3 KY_MOF1"
+        app:layout_constraintBottom_toBottomOf="@+id/ky_mof1"
+        app:layout_constraintEnd_toEndOf="@+id/mid_mof3"
+        app:layout_constraintHorizontal_bias="0.333"
+        app:layout_constraintStart_toStartOf="@+id/ky_mof1"
+        app:layout_constraintTop_toTopOf="@+id/mid_mof3"
+        app:layout_constraintVertical_bias="0.542"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/ky_mof1_khan_yonus"
+        android:layout_width="64dp"
+        android:layout_height="3dp"
+        android:background="@drawable/street"
+        android:rotation="152"
+        android:contentDescription="KY_MOF1 KhanYunos"
+        app:layout_constraintBottom_toBottomOf="@+id/khan_yonus"
+        app:layout_constraintEnd_toEndOf="@+id/ky_mof1"
+        app:layout_constraintHorizontal_bias="0.571"
+        app:layout_constraintStart_toStartOf="@+id/khan_yonus"
+        app:layout_constraintTop_toTopOf="@+id/ky_mof1"
+        app:layout_constraintVertical_bias="0.552"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/khan_yonus_rafah"
+        android:layout_width="59dp"
+        android:layout_height="3dp"
+        android:background="@drawable/street"
+        android:rotation="106"
+        android:contentDescription="KhanYunos Rafah"
+        app:layout_constraintBottom_toBottomOf="@+id/rafah"
+        app:layout_constraintEnd_toEndOf="@+id/khan_yonus"
+        app:layout_constraintHorizontal_bias="0.513"
+        app:layout_constraintStart_toStartOf="@+id/rafah"
+        app:layout_constraintTop_toTopOf="@+id/khan_yonus"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/khan_yonus_bain_suhaila"
+        android:layout_width="50dp"
+        android:layout_height="3dp"
+        android:background="@drawable/street"
+        android:rotation="180"
+        android:contentDescription="KhanYunos BaniSuhailaa"
+        app:layout_constraintBottom_toBottomOf="@+id/bani_suhaila"
+        app:layout_constraintEnd_toEndOf="@+id/bani_suhaila"
+        app:layout_constraintHorizontal_bias="0.513"
+        app:layout_constraintStart_toStartOf="@+id/khan_yonus"
+        app:layout_constraintTop_toTopOf="@+id/khan_yonus"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/khan_yonus_alfukhari"
+        android:layout_width="81dp"
+        android:layout_height="3dp"
+        android:layout_marginTop="5dp"
+        android:background="@drawable/street"
+        android:rotation="51"
+        android:contentDescription="KhanYunos AlFukhari"
+        app:layout_constraintBottom_toBottomOf="@+id/al_fukhari"
+        app:layout_constraintEnd_toEndOf="@+id/al_fukhari"
+        app:layout_constraintHorizontal_bias="0.571"
+        app:layout_constraintStart_toStartOf="@+id/khan_yonus"
+        app:layout_constraintTop_toTopOf="@+id/khan_yonus"
+        app:layout_constraintVertical_bias="0.48"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/rafah_rafah_mof1"
+        android:layout_width="28dp"
+        android:layout_height="3dp"
+        android:layout_marginEnd="2dp"
+        android:background="@drawable/street"
+        android:rotation="21"
+        android:contentDescription="Rafah RAF_MOF1"
+        app:layout_constraintBottom_toBottomOf="@+id/raf_mof1"
+        app:layout_constraintEnd_toEndOf="@+id/raf_mof1"
+        app:layout_constraintHorizontal_bias="0.571"
+        app:layout_constraintStart_toStartOf="@+id/rafah"
+        app:layout_constraintTop_toTopOf="@+id/rafah"
+        app:layout_constraintVertical_bias="0.48"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/rafah_mof1_al_shouka"
+        android:layout_width="15dp"
+        android:layout_height="3dp"
+        android:layout_marginBottom="9dp"
+        android:background="@drawable/street"
+        android:rotation="81"
+        android:contentDescription="RAF_MOF1 AlShouka"
+        app:layout_constraintBottom_toBottomOf="@+id/al_shouka"
+        app:layout_constraintEnd_toEndOf="@+id/al_shouka"
+        app:layout_constraintHorizontal_bias="0.47"
+        app:layout_constraintStart_toStartOf="@+id/raf_mof1"
+        app:layout_constraintTop_toTopOf="@+id/raf_mof1"
+        app:layout_constraintVertical_bias="0.733"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/rafah_mof1_al_nasr"
+        android:layout_width="6dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginBottom="3dp"
+        android:background="@drawable/street"
+        android:rotation="10"
+        android:contentDescription="RAF_MOF1 AlNasr"
+        app:layout_constraintBottom_toBottomOf="@+id/al_nasr"
+        app:layout_constraintEnd_toEndOf="@+id/al_nasr"
+        app:layout_constraintHorizontal_bias="0.25"
+        app:layout_constraintStart_toStartOf="@+id/raf_mof1"
+        app:layout_constraintTop_toTopOf="@+id/raf_mof1"
+        app:layout_constraintVertical_bias="0.777"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/al_nasr_alfukhari"
+        android:layout_width="24dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginBottom="5dp"
+        android:background="@drawable/street"
+        android:rotation="163"
+        android:contentDescription="AlNasr AlFukhari"
+        app:layout_constraintBottom_toBottomOf="@+id/al_nasr"
+        app:layout_constraintEnd_toEndOf="@+id/al_fukhari"
+        app:layout_constraintHorizontal_bias="0.25"
+        app:layout_constraintStart_toStartOf="@+id/al_nasr"
+        app:layout_constraintTop_toTopOf="@+id/al_fukhari"
+        app:layout_constraintVertical_bias="0.777"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/alfukhari_khuzaa"
+        android:layout_width="34dp"
+        android:layout_height="3dp"
+        android:layout_marginEnd="2dp"
+        android:layout_marginBottom="2dp"
+        android:background="@drawable/street"
+        android:rotation="150"
+        android:contentDescription="AlFukhari Khuzaa"
+        app:layout_constraintBottom_toBottomOf="@+id/al_fukhari"
+        app:layout_constraintEnd_toEndOf="@+id/khuzaa"
+        app:layout_constraintHorizontal_bias="0.6"
+        app:layout_constraintStart_toStartOf="@+id/al_fukhari"
+        app:layout_constraintTop_toTopOf="@+id/khuzaa"
+        app:layout_constraintVertical_bias="0.518"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/khuzaa_abasan_alkabira"
+        android:layout_width="19dp"
+        android:layout_height="3dp"
+        android:layout_marginBottom="3dp"
+        android:background="@drawable/street"
+        android:rotation="54"
+        android:contentDescription="Khuzaa AbasanAlKabira"
+        app:layout_constraintBottom_toBottomOf="@+id/khuzaa"
+        app:layout_constraintEnd_toEndOf="@+id/khuzaa"
+        app:layout_constraintHorizontal_bias="0.6"
+        app:layout_constraintStart_toStartOf="@+id/abasan_alkabira"
+        app:layout_constraintTop_toTopOf="@+id/abasan_alkabira"
+        app:layout_constraintVertical_bias="0.518"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/abasan_alkabira_abasan_aljadida"
+        android:layout_width="20dp"
+        android:layout_height="3dp"
+        android:layout_marginBottom="1dp"
+        android:background="@drawable/street"
+        android:rotation="111"
+        android:contentDescription="AbasanAlKabira AbasanAljadida"
+        app:layout_constraintBottom_toBottomOf="@+id/abasan_alkabira"
+        app:layout_constraintEnd_toEndOf="@+id/abasan_aljadida"
+        app:layout_constraintHorizontal_bias="0.6"
+        app:layout_constraintStart_toStartOf="@+id/abasan_alkabira"
+        app:layout_constraintTop_toTopOf="@+id/abasan_aljadida"
+        app:layout_constraintVertical_bias="0.518"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/bani_suhaila_abasan_aljadida"
+        android:layout_width="25dp"
+        android:layout_height="3dp"
+        android:layout_marginEnd="2dp"
+        android:background="@drawable/street"
+        android:rotation="3"
+        android:contentDescription="BaniSuhailaa AbasanAljadida"
+        app:layout_constraintBottom_toBottomOf="@+id/abasan_aljadida"
+        app:layout_constraintEnd_toEndOf="@+id/abasan_aljadida"
+        app:layout_constraintHorizontal_bias="0.6"
+        app:layout_constraintStart_toStartOf="@+id/bani_suhaila"
+        app:layout_constraintTop_toTopOf="@+id/bani_suhaila"
+        app:layout_constraintVertical_bias="0.555"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/al_qarara_abasan_aljadida"
+        android:layout_width="26dp"
+        android:layout_height="3dp"
+        android:layout_marginEnd="2dp"
+        android:background="@drawable/street"
+        android:rotation="75"
+        android:contentDescription="AlQarara AbasanAljadida"
+        app:layout_constraintBottom_toBottomOf="@+id/abasan_aljadida"
+        app:layout_constraintEnd_toEndOf="@+id/abasan_aljadida"
+        app:layout_constraintHorizontal_bias="0.363"
+        app:layout_constraintStart_toStartOf="@+id/alqarara"
+        app:layout_constraintTop_toTopOf="@+id/alqarara"
+        app:layout_constraintVertical_bias="0.487"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/ky_mof1_bani_suhaila"
+        android:layout_width="11dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="1dp"
+        android:background="@drawable/street"
+        android:rotation="5"
+        android:contentDescription="KY_MOF1 AlQarara"
+        app:layout_constraintBottom_toBottomOf="@+id/alqarara"
+        app:layout_constraintEnd_toEndOf="@+id/alqarara"
+        app:layout_constraintHorizontal_bias="0.363"
+        app:layout_constraintStart_toStartOf="@+id/ky_mof1"
+        app:layout_constraintTop_toTopOf="@+id/ky_mof1"
+        app:layout_constraintVertical_bias="0.487"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/al_qarara_bani_suhaila"
+        android:layout_width="27dp"
+        android:layout_height="3dp"
+        android:layout_marginTop="1dp"
+        android:background="@drawable/street"
+        android:rotation="100"
+        android:contentDescription="BaniSuhailaa KY_MOF1"
+        app:layout_constraintBottom_toBottomOf="@+id/bani_suhaila"
+        app:layout_constraintEnd_toEndOf="@+id/ky_mof1"
+        app:layout_constraintHorizontal_bias="0.513"
+        app:layout_constraintStart_toStartOf="@+id/bani_suhaila"
+        app:layout_constraintTop_toTopOf="@+id/ky_mof1"
+        app:layout_constraintVertical_bias="0.487"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/mid_mof3_wadi_alsalqa"
+        android:layout_width="10dp"
+        android:layout_height="3dp"
+        android:background="@drawable/street"
+        android:rotation="30"
+        android:contentDescription="MID_MOF3 WadiAlSalqa"
+        app:layout_constraintBottom_toBottomOf="@+id/wadi_alsalqa"
+        app:layout_constraintEnd_toEndOf="@+id/wadi_alsalqa"
+        app:layout_constraintHorizontal_bias="0.513"
+        app:layout_constraintStart_toStartOf="@+id/mid_mof3"
+        app:layout_constraintTop_toTopOf="@+id/mid_mof3"
+        app:layout_constraintVertical_bias="0.487"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/mid_mof3_deir_albalah"
+        android:layout_width="8dp"
+        android:layout_height="3dp"
+        android:background="@drawable/street"
+        android:rotation="60"
+        android:contentDescription="DierAlBalah MID_MOF3"
+        app:layout_constraintBottom_toBottomOf="@+id/mid_mof3"
+        app:layout_constraintEnd_toEndOf="@+id/mid_mof3"
+        app:layout_constraintHorizontal_bias="0.513"
+        app:layout_constraintStart_toStartOf="@+id/deir_albalah"
+        app:layout_constraintTop_toTopOf="@+id/deir_albalah"
+        app:layout_constraintVertical_bias="0.487"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/mid_mof2_al_zawayda"
+        android:layout_width="5dp"
+        android:layout_height="3dp"
+        android:background="@drawable/street"
+        android:rotation="0"
+        android:contentDescription="AlZawayda MID_MOF2"
+        app:layout_constraintBottom_toBottomOf="@+id/zawayda"
+        app:layout_constraintEnd_toEndOf="@+id/mid_mof2"
+        app:layout_constraintHorizontal_bias="0.513"
+        app:layout_constraintStart_toStartOf="@+id/zawayda"
+        app:layout_constraintTop_toTopOf="@+id/mid_mof2"
+        app:layout_constraintVertical_bias="0.487"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/mid_mof2_al_msaddar"
+        android:layout_width="6dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginBottom="2dp"
+        android:background="@drawable/street"
+        android:rotation="60"
+        android:contentDescription="MID_MOF2 AlMsaddar"
+        app:layout_constraintBottom_toBottomOf="@+id/msaddar"
+        app:layout_constraintEnd_toEndOf="@+id/msaddar"
+        app:layout_constraintHorizontal_bias="0.533"
+        app:layout_constraintStart_toStartOf="@+id/mid_mof2"
+        app:layout_constraintTop_toTopOf="@+id/mid_mof2"
+        app:layout_constraintVertical_bias="0.571"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/al_msaddar_al_maghazi"
+        android:layout_width="7dp"
+        android:layout_height="3dp"
+        android:layout_marginBottom="2dp"
+        android:background="@drawable/street"
+        android:rotation="120"
+        android:contentDescription="AlMsaddar Maghazi"
+        app:layout_constraintBottom_toBottomOf="@+id/msaddar"
+        app:layout_constraintEnd_toEndOf="@+id/maghazi"
+        app:layout_constraintHorizontal_bias="0.533"
+        app:layout_constraintStart_toStartOf="@+id/msaddar"
+        app:layout_constraintTop_toTopOf="@+id/maghazi"
+        app:layout_constraintVertical_bias="0.571"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/al_maghazi_bureij"
+        android:layout_width="15dp"
+        android:layout_height="3dp"
+        android:background="@drawable/street"
+        android:rotation="140"
+        android:contentDescription="Maghazi Bureij"
+        app:layout_constraintBottom_toBottomOf="@+id/maghazi"
+        app:layout_constraintEnd_toEndOf="@+id/bureij"
+        app:layout_constraintHorizontal_bias="0.533"
+        app:layout_constraintStart_toStartOf="@+id/maghazi"
+        app:layout_constraintTop_toTopOf="@+id/bureij"
+        app:layout_constraintVertical_bias="0.571"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/mid_mof1_bureij"
+        android:layout_width="3dp"
+        android:layout_height="3dp"
+        android:layout_marginBottom="2dp"
+        android:background="@drawable/street"
+        android:rotation="80"
+        android:contentDescription="MID_MOF1 Bureij"
+        app:layout_constraintBottom_toBottomOf="@+id/bureij"
+        app:layout_constraintEnd_toEndOf="@+id/bureij"
+        app:layout_constraintHorizontal_bias="0.533"
+        app:layout_constraintStart_toStartOf="@+id/mid_mof1"
+        app:layout_constraintTop_toTopOf="@+id/mid_mof1"
+        app:layout_constraintVertical_bias="0.571"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/mid_mof1_nusairat"
+        android:layout_width="10dp"
+        android:layout_height="3dp"
+        android:background="@drawable/street"
+        android:rotation="170"
+        android:contentDescription="MID_MOF1 Alnusairat"
+        app:layout_constraintBottom_toBottomOf="@+id/nusairat"
+        app:layout_constraintEnd_toEndOf="@+id/mid_mof1"
+        app:layout_constraintHorizontal_bias="0.533"
+        app:layout_constraintStart_toStartOf="@+id/nusairat"
+        app:layout_constraintTop_toTopOf="@+id/mid_mof1"
+        app:layout_constraintVertical_bias="0.571"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/nusairat_al_zawayda"
+        android:layout_width="26dp"
+        android:layout_height="3dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginBottom="1dp"
+        android:background="@drawable/street"
+        android:rotation="140"
+        android:contentDescription="Alnusairat AlZawayda"
+        app:layout_constraintBottom_toBottomOf="@+id/zawayda"
+        app:layout_constraintEnd_toEndOf="@+id/nusairat"
+        app:layout_constraintHorizontal_bias="0.458"
+        app:layout_constraintStart_toStartOf="@+id/zawayda"
+        app:layout_constraintTop_toTopOf="@+id/nusairat"
+        app:layout_constraintVertical_bias="0.518"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/nusairat_al_mughraqqa"
+        android:layout_width="34dp"
+        android:layout_height="3dp"
+        android:layout_marginBottom="2dp"
+        android:background="@drawable/street"
+        android:rotation="136"
+        android:contentDescription="Mughraqqa Alnusairat"
+        app:layout_constraintBottom_toBottomOf="@+id/nusairat"
+        app:layout_constraintEnd_toEndOf="@+id/mughraqa"
+        app:layout_constraintHorizontal_bias="0.458"
+        app:layout_constraintStart_toStartOf="@+id/nusairat"
+        app:layout_constraintTop_toTopOf="@+id/mughraqa"
+        app:layout_constraintVertical_bias="0.518"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/city_key"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        android:src="@drawable/city_mark"
+        app:layout_constraintBottom_toTopOf="@+id/mof_key"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <TextView
+        android:id="@+id/textView09"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:text="City"
+        android:textAlignment="center"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@+id/city_key"
+        app:layout_constraintEnd_toStartOf="@+id/city_key"
+        app:layout_constraintTop_toTopOf="@+id/city_key" />
+
+    <ImageView
+        android:id="@+id/mof_key"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="40dp"
+        android:src="@drawable/mof_mark"
+        app:layout_constraintBottom_toBottomOf="@+id/imageView"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:ignore="MissingConstraints,TouchTargetSizeCheck" />
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:text="Crossroad (MOF)\n[e.g. GAZA_MOF1,MID_MOF1]"
+        android:textAlignment="textEnd"
+        android:textStyle="bold"
+        android:textSize="11sp"
+        app:layout_constraintBottom_toBottomOf="@+id/mof_key"
+        app:layout_constraintEnd_toStartOf="@+id/mof_key"
+        app:layout_constraintTop_toTopOf="@+id/mof_key" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
